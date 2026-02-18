@@ -1,0 +1,48 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model IEnumerable<FloralShop.Models.Cart>
+@{
+    ViewBag.Title = "Checkout";
+    Layout = "_Layout";
+}
+
+<h2>Checkout</h2>
+
+<p>Review your items before placing order.</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Bouquet</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        count = 1;
+        decimal grandTotal = 0;
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@count</td>
+                <td>@item.Bouquet.Name</td>
+                <td>@item.Bouquet.Price.ToString("C")</td>
+                <td>@item.Quantity</td>
+                <td>@(item.Quantity* item.Bouquet.Price).ToString("C")</td>
+            </tr>
+            grandTotal += item.Quantity * item.Bouquet.Price;
+            count++;
+        }
+        <tr>
+            <td colspan="4" class="text-end"><strong>Grand Total:</strong></td>
+            <td><strong>@grandTotal.ToString("C")</strong></td>
+        </tr>
+    </tbody>
+</table>
+
+<a asp-controller="Order" asp-action="PlaceOrder" class="btn btn-success btn-lg">Place Order</a>

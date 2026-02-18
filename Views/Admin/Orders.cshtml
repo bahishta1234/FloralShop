@@ -1,0 +1,103 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model IEnumerable<FloralShop.Models.Order>
+
+@{
+    ViewBag.Title = "Orders";
+    Layout = "_AdminLayout";
+}
+
+<div class="container-fluid px-4">
+    <h1 class="mt-4">Orders</h1>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <table class="table table-bordered table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>Order Number</th>
+                        <th>Customer</th>
+                        <th>Total Amount</th>
+                        <th>Payment Status</th>
+                        <th>Order Status</th>
+                        <th>Order Date</th>
+                        <th style="width:180px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model != null && Model.Any())
+                    {
+                        int count = 1;
+                        foreach (var order in Model)
+                        {
+                            <tr>
+                                <td>@count</td>
+                                <td>@order.OrderNumber</td>
+                                <td>@order.User?.Name</td>
+                                <td>@order.TotalAmount.ToString("C")</td>
+                                <td>
+                                    @switch (order.PaymentStatus)
+                                    {
+                                        case "Pending":
+                                            <span class="badge bg-warning">Pending</span>
+                                            break;
+                                        case "Success":
+                                            <span class="badge bg-success">Paid</span>
+                                            break;
+                                        case "Failed":
+                                            <span class="badge bg-danger">Failed</span>
+                                            break;
+                                    }
+                                </td>
+                                <td>
+                                    @switch (order.OrderStatus)
+                                    {
+                                        case "Pending":
+                                            <span class="badge bg-warning">Pending</span>
+                                            break;
+                                        case "Paid":
+                                            <span class="badge bg-info">Paid</span>
+                                            break;
+                                        case "Shipped":
+                                            <span class="badge bg-primary">Shipped</span>
+                                            break;
+                                        case "Delivered":
+                                            <span class="badge bg-success">Delivered</span>
+                                            break;
+                                        case "Cancelled":
+                                            <span class="badge bg-danger">Cancelled</span>
+                                            break;
+                                    }
+                                </td>
+                                <td>@order.CreatedAt.ToString("dd-MM-yyyy")</td>
+                                <td>
+                                    <a asp-action="ViewOrder" asp-route-id="@order.OrderID" class="btn btn-sm btn-info">
+                                        View
+                                    </a>
+                                    <a asp-action="EditOrder" asp-route-id="@order.OrderID" class="btn btn-sm btn-warning">
+                                        Edit
+                                    </a>
+                                    <a asp-action="CancelOrder" asp-route-id="@order.OrderID" class="btn btn-sm btn-danger"
+                                       onclick="return confirm('Are you sure you want to cancel this order?');">
+                                        Cancel
+                                    </a>
+                                </td>
+                            </tr>
+                            count++;
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center">No orders found.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

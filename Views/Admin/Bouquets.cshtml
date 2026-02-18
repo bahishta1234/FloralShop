@@ -1,0 +1,53 @@
+﻿@model IEnumerable<FloralShop.Models.Bouquet>
+@{
+    ViewBag.Title = "Manage Bouquets";
+    Layout = "_AdminLayout";
+}
+
+<div class="container-fluid px-4">
+    <h1 class="mt-4">Bouquets</h1>
+    <a class="btn btn-primary mb-3" asp-action="AddBouquet">Add New Bouquet</a>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Occasion</th>
+                <th>Image</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var b in Model)
+            {
+                <tr>
+                    <td>@b.BouquetId</td>
+                    <td>@b.Name</td>
+                    <td>@b.Price.ToString("C")</td>
+                    <td>@b.Occ?.OccName</td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(b.ImagePath))
+                        {
+                            <img src="@b.ImagePath" alt="@b.Name" width="80" />
+                        }
+                    </td>
+                    <td>@b.Description</td>
+                    <td>
+                        <a class="btn btn-sm btn-success" asp-action="EditBouquet" asp-route-id="@b.BouquetId">Edit</a>
+                        <form asp-action="DeleteBouquet" asp-route-id="@b.BouquetId" method="post" style="display:inline-block;" onsubmit="return confirm('Are you sure to delete this bouquet?');">
+                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,41 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+
+}
+
+@model FloralShop.Models.PredefinedMessage
+@{
+    ViewBag.Title = "Add Message";
+    Layout = "_AdminLayout";
+}
+
+<div class="container-fluid px-4">
+    <h1 class="mt-4">Add Message</h1>
+
+    <form asp-action="AddMessage" method="post">
+
+        <div class="mb-3">
+            <label class="form-label">Message</label>
+            <textarea asp-for="MessageText" class="form-control" rows="3"></textarea>
+            <span asp-validation-for="MessageText" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Status</label>
+            <select asp-for="IsActive" class="form-control">
+                <option value="true">Active</option>
+                <option value="false">Inactive</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Add Message</button>
+        <a class="btn btn-secondary" asp-action="Messages">Cancel</a>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

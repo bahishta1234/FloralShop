@@ -1,0 +1,67 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model IEnumerable<FloralShop.Models.Cart>
+@{
+    ViewBag.Title = "Your Cart";
+    Layout = "_Layout";
+}
+
+<h2>Your Cart</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Your cart is empty.</div>
+}
+else
+{
+    <form asp-action="UpdateCart" method="post">
+        <table class="table table-bordered table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Bouquet</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                count = 1;
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@count</td>
+                        <td>@item.Bouquet.Name</td>
+                        <td>@item.Bouquet.Price.ToString("C")</td>
+                        <td>
+                            <form asp-action="UpdateCart" method="post" class="d-flex">
+                                <input type="hidden" name="CartID" value="@item.CartID" />
+                                <input type="number" name="Quantity" value="@item.Quantity" min="1" class="form-control me-2" style="width:80px;" />
+                                <button type="submit" class="btn btn-primary btn-sm">Update</button>
+                            </form>
+                        </td>
+                        <td>@(item.Quantity* item.Bouquet.Price).ToString("C")</td>
+                        <td>
+                            <a asp-action="RemoveFromCart" asp-route-CartID="@item.CartID"
+                               class="btn btn-sm btn-danger"
+                               onclick="return confirm('Remove this item?');">Remove</a>
+                        </td>
+                    </tr>
+                    count++;
+                }
+                <tr>
+                    <td colspan="4" class="text-end"><strong>Total:</strong></td>
+                    <td colspan="2"><strong>@ViewBag.TotalAmount.ToString("C")</strong></td>
+                </tr>
+            </tbody>
+        </table>
+    </form>
+
+    <div class="text-end">
+        <a asp-controller="Order" asp-action="Checkout" class="btn btn-success btn-lg">Proceed to Checkout</a>
+    </div>
+}

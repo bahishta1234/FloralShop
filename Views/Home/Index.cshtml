@@ -1,0 +1,90 @@
+﻿@{
+    ViewBag.Title = "Admin Dashboard";
+    Layout = "_AdminLayout"; // aapka admin layout
+}
+
+<main>
+    <div class="container-fluid px-4">
+
+        <h1 class="mt-4">Dashboard</h1>
+
+        <p>Welcome, <strong>@Context.Session.GetString("Username")</strong></p>
+
+        <!-- ================= CARDS ================= -->
+        <div class="row">
+            <div class="col-xl-3 col-md-6">
+                <div class="card bg-primary text-white mb-4">
+                    <div class="card-body">
+                        Users
+                        <h3>@ViewBag.TotalUsers</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6">
+                <div class="card bg-success text-white mb-4">
+                    <div class="card-body">
+                        Customers
+                        <h3>@ViewBag.TotalCustomers</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6">
+                <div class="card bg-warning text-white mb-4">
+                    <div class="card-body">
+                        Orders
+                        <h3>@ViewBag.TotalOrders</h3>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-3 col-md-6">
+                <div class="card bg-danger text-white mb-4">
+                    <div class="card-body">
+                        Bouquets
+                        <h3>@ViewBag.TotalBouquets</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= DATA TABLE ================= -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <i class="fas fa-table me-1"></i>
+                Latest 10 Orders
+            </div>
+            <div class="card-body">
+                <table class="table table-bordered table-striped">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Total Amount</th>
+                            <th>Order Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (ViewBag.LatestOrders != null)
+                        {
+                            foreach (var o in ViewBag.LatestOrders)
+                            {
+                                <tr>
+                                    <td>@o.OrderID</td>
+                                    <td>@o.CustomerName</td>
+                                    <td>@o.TotalAmount</td>
+                                    <td>@o.OrderDate</td>
+                                    <td>@o.Status</td>
+                                </tr>
+                            }
+                        }
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</main>
